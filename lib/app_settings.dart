@@ -36,6 +36,9 @@ class AppSettings {
   static const int httpGetTimeoutSeconds = 30;
   static const int timeRefreshPeriod = 60;
   static const int gpsRefreshPeriodDefault = 20;
+
+  static const bool clearDeveloperOptionsOnRusaIDChange = true;
+
   static const int maxRUSAID = infinity;
   static const int maxACPCODE = infinity;
   static const int maxPERMID = infinity;

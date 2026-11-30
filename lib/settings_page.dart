@@ -376,16 +376,18 @@ class RequiredAppSettings extends StatelessWidget {
             DialogInputSettingsTile(AppSettings.lastName),
             DialogInputSettingsTile(
               AppSettings.rusaID,
-              onChanged: () {
-                if (AppSettings.rusaID.value != AppSettings.magicRUSAID) {
-                  MySetting.clearDeveloperOptions().then((_) {
-                    onContinue!.call();
-                  });
-                } else {
+              onChanged: () async {
+                if (AppSettings.clearDeveloperOptionsOnRusaIDChange &&
+                    !AppSettings.isMagicRusaID) {
+                  await MySetting.clearDeveloperOptions();
+                }
+
+                if (AppSettings.isMagicRusaID) {
                   MyLogger.entry("Developer Options Enabled",
                       severity: Severity.warning);
-                  onContinue!.call();
                 }
+
+                onContinue?.call();
               },
             ),
           ],
@@ -411,9 +413,10 @@ class RequiredAppSettings extends StatelessWidget {
           DialogInputSettingsTile(AppSettings.lastName),
           DialogInputSettingsTile(
             AppSettings.rusaID,
-            onChanged: () {
-              if (AppSettings.rusaID.value != AppSettings.magicRUSAID) {
-                MySetting.clearDeveloperOptions();
+            onChanged: () async {
+              if (AppSettings.clearDeveloperOptionsOnRusaIDChange &&
+                  !AppSettings.isMagicRusaID) {
+                await MySetting.clearDeveloperOptions();
               }
             },
           ),
